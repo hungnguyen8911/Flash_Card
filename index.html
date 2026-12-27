@@ -24,7 +24,7 @@
         <div>
           <p class="eyebrow">TỪ VỰNG TOEIC · TỪ FILE CỦA BẠN</p>
           <h1>Học nhanh. Nhớ lâu.</h1>
-          <p class="intro-copy">Ôn nghĩa, từ đồng nghĩa và họ từ/ngữ cảnh TOEIC trong file của bạn.</p>
+          <p class="intro-copy">Học đủ 61 từ, xáo trộn thứ tự và ôn nghĩa cùng ngữ cảnh TOEIC.</p>
         </div>
         <div class="daily-badge" aria-label="61 từ vựng trong 3 cấp độ">
           <span class="daily-icon" aria-hidden="true">✦</span>
@@ -36,10 +36,15 @@
         <aside class="level-panel">
           <div class="panel-heading">
             <span class="eyebrow">LỘ TRÌNH</span>
-            <span class="level-count">03 cấp độ</span>
+            <span class="level-count">61 từ · 3 level</span>
           </div>
           <nav class="level-list" aria-label="Chọn cấp độ">
-            <button class="level-button is-active" data-level="1" aria-pressed="true">
+            <button class="level-button is-active" data-level="all" aria-pressed="true">
+              <span class="level-number">✦</span>
+              <span class="level-text"><strong>Tất cả từ</strong><small>61 từ · xáo trộn</small></span>
+              <span class="level-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="level-button" data-level="1" aria-pressed="false">
               <span class="level-number">01</span>
               <span class="level-text"><strong>Level 1</strong><small>20 từ vựng</small></span>
               <span class="level-check" aria-hidden="true">✓</span>
@@ -68,10 +73,10 @@
         <section class="card-section">
           <div class="session-heading">
             <div>
-              <p class="eyebrow" id="level-eyebrow">LEVEL 01 · NỀN TẢNG</p>
-              <h2 id="level-title">Từ quen thuộc</h2>
+              <p class="eyebrow" id="level-eyebrow">TẤT CẢ · 61 TỪ</p>
+              <h2 id="level-title">Tất cả từ vựng</h2>
             </div>
-            <span class="card-counter" id="card-counter">01 <span>/ 05</span></span>
+            <span class="card-counter" id="card-counter">01 <span>/ 61</span></span>
           </div>
 
           <div class="card-progress" aria-hidden="true"><span id="card-progress-fill"></span></div>
@@ -89,6 +94,7 @@
             </button>
             <button class="icon-button" id="next-button" type="button" aria-label="Thẻ tiếp theo">→</button>
           </div>
+          <button class="shuffle-button" id="shuffle-button" type="button">↻ Xáo trộn thứ tự</button>
           <p class="keyboard-hint">Mẹo: nhấn <kbd>Space</kbd> để lật thẻ, <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ</p>
         </section>
       </section>

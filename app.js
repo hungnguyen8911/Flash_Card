@@ -1,4 +1,4 @@
-const allCards = window.toeicVocabulary;
+const allCards = window.toeicVocabulary.map((card, index) => ({ ...card, id: index }));
 const levels = Array.from({ length: 3 }, (_, index) => {
   const start = Math.floor((allCards.length * index) / 3);
   const end = Math.floor((allCards.length * (index + 1)) / 3);
@@ -10,7 +10,7 @@ const levels = Array.from({ length: 3 }, (_, index) => {
   };
 });
 
-const STORAGE_KEY = 'toeic-cards-remembered-v2';
+const STORAGE_KEY = 'toeic-cards-remembered-v3';
 const levelButtons = [...document.querySelectorAll('.level-button')];
 const flashcard = document.querySelector('#flashcard');
 const cardContent = document.querySelector('#card-content');
@@ -21,6 +21,7 @@ const levelEyebrow = document.querySelector('#level-eyebrow');
 const levelTitle = document.querySelector('#level-title');
 const previousButton = document.querySelector('#previous-button');
 const nextButton = document.querySelector('#next-button');
+const shuffleButton = document.querySelector('#shuffle-button');
 const rememberButton = document.querySelector('#remember-button');
 const rememberLabel = document.querySelector('#remember-label');
 const progressLabel = document.querySelector('#progress-label');
@@ -31,13 +32,23 @@ const totalCardCount = document.querySelector('#total-card-count');
 const dailyBadge = document.querySelector('.daily-badge');
 const levelSubtitles = levelButtons.map((button) => button.querySelector('.level-text small'));
 
-let activeLevel = 0;
+let activeLevel = 'all';
 let activeCard = 0;
 let isFlipped = false;
 let remembered = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let activeCards = shuffleCards(allCards);
 
-function cardKey(levelIndex, cardIndex) {
-  return `${levelIndex}-${cardIndex}`;
+function cardKey(card) {
+  return String(card.id);
+}
+
+function shuffleCards(cards) {
+  const shuffled = [...cards];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+  }
+  return shuffled;
 }
 
 function updateProgress() {
@@ -55,21 +66,25 @@ function updateProgress() {
       : `Bạn đã ghi nhớ ${count} từ. Cố lên nhé!`;
 
   levelButtons.forEach((button, index) => {
-    const level = levels[index];
-    const complete = level.cards.every((_, cardIndex) => remembered.has(cardKey(index, cardIndex)));
+    const selectedCards = button.dataset.level === 'all'
+      ? allCards
+      : levels[Number(button.dataset.level) - 1].cards;
+    const complete = selectedCards.every((card) => remembered.has(cardKey(card)));
     button.classList.toggle('is-complete', complete);
   });
 }
 
 function renderCard() {
-  const level = levels[activeLevel];
-  const card = level.cards[activeCard];
-  const key = cardKey(activeLevel, activeCard);
+  const card = activeCards[activeCard];
+  const key = cardKey(card);
+  const level = activeLevel === 'all'
+    ? { title: 'Tất cả từ vựng', eyebrow: `TẤT CẢ · ${activeCards.length} TỪ` }
+    : levels[Number(activeLevel) - 1];
 
   levelEyebrow.textContent = level.eyebrow;
   levelTitle.textContent = level.title;
-  cardCounter.innerHTML = `${String(activeCard + 1).padStart(2, '0')} <span>/ ${String(level.cards.length).padStart(2, '0')}</span>`;
-  cardProgressFill.style.width = `${((activeCard + 1) / level.cards.length) * 100}%`;
+  cardCounter.innerHTML = `${String(activeCard + 1).padStart(2, '0')} <span>/ ${String(activeCards.length).padStart(2, '0')}</span>`;
+  cardProgressFill.style.width = `${((activeCard + 1) / activeCards.length) * 100}%`;
   cardCategory.textContent = isFlipped ? 'NGHĨA & NGỮ CẢNH' : card.source.toUpperCase();
   cardContent.innerHTML = isFlipped
     ? `<span class="definition">${escapeHtml(card.meaning)}</span>
@@ -84,14 +99,31 @@ function renderCard() {
   rememberButton.classList.toggle('is-remembered', remembered.has(key));
   rememberLabel.textContent = remembered.has(key) ? 'Đã ghi nhớ' : 'Mình đã nhớ';
   previousButton.disabled = activeCard === 0;
-  nextButton.disabled = activeCard === level.cards.length - 1;
+  nextButton.disabled = activeCard === activeCards.length - 1;
 }
 
 function setCard(index) {
-  const lastCard = levels[activeLevel].cards.length - 1;
+  const lastCard = activeCards.length - 1;
   activeCard = Math.max(0, Math.min(index, lastCard));
   isFlipped = false;
   renderCard();
+}
+
+function selectDeck(level) {
+  activeLevel = level;
+  const cards = level === 'all' ? allCards : levels[Number(level) - 1].cards;
+  activeCards = shuffleCards(cards);
+  setCard(0);
+  levelButtons.forEach((button) => {
+    const isActive = button.dataset.level === activeLevel;
+    button.classList.toggle('is-active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+function reshuffleDeck() {
+  activeCards = shuffleCards(activeCards);
+  setCard(0);
 }
 
 function flipCard() {
@@ -116,9 +148,10 @@ function escapeHtml(value) {
 flashcard.addEventListener('click', flipCard);
 previousButton.addEventListener('click', () => setCard(activeCard - 1));
 nextButton.addEventListener('click', () => setCard(activeCard + 1));
+shuffleButton.addEventListener('click', reshuffleDeck);
 
 rememberButton.addEventListener('click', () => {
-  const key = cardKey(activeLevel, activeCard);
+  const key = cardKey(activeCards[activeCard]);
   if (remembered.has(key)) remembered.delete(key);
   else remembered.add(key);
   saveRemembered();
@@ -128,13 +161,7 @@ rememberButton.addEventListener('click', () => {
 
 levelButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    activeLevel = Number(button.dataset.level) - 1;
-    setCard(0);
-    levelButtons.forEach((levelButton, index) => {
-      const isActive = index === activeLevel;
-      levelButton.classList.toggle('is-active', isActive);
-      levelButton.setAttribute('aria-pressed', String(isActive));
-    });
+    selectDeck(button.dataset.level);
   });
 });
 
@@ -142,7 +169,9 @@ const totalCards = levels.reduce((total, level) => total + level.cards.length, 0
 totalCardCount.textContent = `${totalCards} từ vựng`;
 dailyBadge.setAttribute('aria-label', `${totalCards} từ vựng trong 3 cấp độ`);
 levelSubtitles.forEach((subtitle, index) => {
-  subtitle.textContent = `${levels[index].cards.length} từ vựng`;
+  const level = levelButtons[index].dataset.level;
+  const count = level === 'all' ? allCards.length : levels[Number(level) - 1].cards.length;
+  subtitle.textContent = `${count} từ vựng${level === 'all' ? ' · xáo trộn' : ''}`;
 });
 
 document.addEventListener('keydown', (event) => {
