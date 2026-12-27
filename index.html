@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>TOEIC Cards — Học từ vựng dễ nhớ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TOEIC Cards trang chủ">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TOEIC<span class="brand-light">Cards</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Học một chút mỗi ngày</div>
+    </header>
+
+    <main class="main-content">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">TỪ VỰNG TOEIC CĂN BẢN</p>
+          <h1>Học nhanh. Nhớ lâu.</h1>
+          <p class="intro-copy">Lật thẻ để khám phá từ mới, ví dụ thực tế và mẹo ghi nhớ.</p>
+        </div>
+        <div class="daily-badge" aria-label="15 từ vựng trong 3 cấp độ">
+          <span class="daily-icon" aria-hidden="true">✦</span>
+          <span><strong>15 từ vựng</strong><small>3 cấp độ · 5 từ mỗi cấp</small></span>
+        </div>
+      </section>
+
+      <section class="study-layout" aria-label="Khu vực học flash card">
+        <aside class="level-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">LỘ TRÌNH</span>
+            <span class="level-count">03 cấp độ</span>
+          </div>
+          <nav class="level-list" aria-label="Chọn cấp độ">
+            <button class="level-button is-active" data-level="1" aria-pressed="true">
+              <span class="level-number">01</span>
+              <span class="level-text"><strong>Nền tảng</strong><small>Từ quen thuộc</small></span>
+              <span class="level-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="level-button" data-level="2" aria-pressed="false">
+              <span class="level-number">02</span>
+              <span class="level-text"><strong>Công việc</strong><small>Giao tiếp văn phòng</small></span>
+              <span class="level-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="level-button" data-level="3" aria-pressed="false">
+              <span class="level-number">03</span>
+              <span class="level-text"><strong>Thử thách</strong><small>Từ hay gặp trong TOEIC</small></span>
+              <span class="level-check" aria-hidden="true">✓</span>
+            </button>
+          </nav>
+
+          <div class="progress-card">
+            <div class="progress-heading"><span>Tiến độ của bạn</span><strong id="progress-label">0 / 15</strong></div>
+            <div class="progress-track" role="progressbar" aria-label="Tiến độ học từ vựng" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+              <span id="progress-fill"></span>
+            </div>
+            <p id="progress-message">Bắt đầu học từ đầu tiên nhé!</p>
+          </div>
+        </aside>
+
+        <section class="card-section">
+          <div class="session-heading">
+            <div>
+              <p class="eyebrow" id="level-eyebrow">LEVEL 01 · NỀN TẢNG</p>
+              <h2 id="level-title">Từ quen thuộc</h2>
+            </div>
+            <span class="card-counter" id="card-counter">01 <span>/ 05</span></span>
+          </div>
+
+          <div class="card-progress" aria-hidden="true"><span id="card-progress-fill"></span></div>
+
+          <button class="flashcard" id="flashcard" type="button" aria-label="Lật thẻ để xem nghĩa">
+            <span class="card-topline"><span id="card-category">TỪ VỰNG</span><span class="card-sparkle" aria-hidden="true">✦</span></span>
+            <span class="card-content" id="card-content"></span>
+            <span class="flip-hint"><span class="flip-icon" aria-hidden="true">↻</span> Chạm để lật thẻ</span>
+          </button>
+
+          <div class="card-controls">
+            <button class="icon-button" id="previous-button" type="button" aria-label="Thẻ trước">←</button>
+            <button class="remember-button" id="remember-button" type="button">
+              <span aria-hidden="true">✓</span><span id="remember-label">Mình đã nhớ</span>
+            </button>
+            <button class="icon-button" id="next-button" type="button" aria-label="Thẻ tiếp theo">→</button>
+          </div>
+          <p class="keyboard-hint">Mẹo: nhấn <kbd>Space</kbd> để lật thẻ, <kbd>←</kbd> <kbd>→</kbd> để chuyển thẻ</p>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>Học đều mỗi ngày, tiến bộ từng chút một.</span>
+        <span class="footer-mark">Made for your next TOEIC step <span aria-hidden="true">↗</span></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
